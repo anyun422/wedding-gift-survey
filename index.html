@@ -470,3 +470,722 @@
       color: var(--error);
       font-size: 0.82rem;
       margin-top: 6px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      background: var(--sage);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(124, 144, 130, 0.25);
+    }
+
+    .submit-btn:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 送出後感謝卡片 */
+    #thank-you-card {
+      display: none;
+      text-align: center;
+      padding: 48px 28px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .thank-you-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .thank-you-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .thank-you-desc {
+      font-size: 0.95rem;
+      color: var(--charcoal-muted);
+      margin-bottom: 24px;
+      line-height: 1.85;
+    }
+
+    .reset-btn {
+      padding: 10px 24px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--sage-dark);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .reset-btn:hover {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    /* ==================== 祝福留言牆 ==================== */
+    .blessing-section {
+      margin-top: 44px;
+    }
+
+    .blessing-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .blessing-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+
+    .blessing-header p {
+      font-size: 0.88rem;
+      color: var(--charcoal-muted);
+    }
+
+    .blessing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .blessing-card {
+      background: var(--card-white);
+      border: 1px solid var(--oatmeal);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .blessing-quote {
+      font-size: 0.94rem;
+      color: var(--charcoal);
+      line-height: 1.8;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    .blessing-author {
+      font-size: 0.84rem;
+      color: var(--sage-dark);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.8rem;
+      color: var(--charcoal-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* 響應式調整 */
+    @media (max-width: 860px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .intro-card {
+        position: static;
+        padding: 24px 20px;
+      }
+
+      .form-card {
+        padding: 26px 20px;
+      }
+
+      .region-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 親友專屬通關密語遮罩 ==================== -->
+  <div id="password-gate">
+    <div class="gate-card">
+      <div class="gate-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1 class="gate-title">親友專屬通關密語</h1>
+      <p class="gate-subtitle">請輸入收到的專屬密碼，開啟喜餅調查頁面</p>
+      <form id="gate-form" onsubmit="return unlockPage(event);">
+        <input
+          type="password"
+          id="gate-password-input"
+          class="gate-input"
+          placeholder="請輸入通關密語"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter'){unlockPage(event);}"
+        />
+        <button type="submit" class="gate-btn" onclick="unlockPage(event);">進入頁面</button>
+      </form>
+      <div id="gate-error" class="gate-error"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 網站主內容 ==================== -->
+  <main id="main-content">
+    <div class="layout-grid">
+
+      <!-- 左欄：插畫與溫馨開場白 -->
+      <aside class="intro-card">
+        <div class="illustration-wrap">
+          <img
+            id="couple-img"
+            src=""
+            alt="我們的情侶插畫"
+            onerror="showFallbackIllustration();"
+          />
+          <div id="fallback-illustration" class="fallback-illustration">
+            <!-- 簡約線條情侶備用 SVG 插畫 -->
+            <svg viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="簡約情侶線條插畫">
+              <circle cx="120" cy="30" r="10" fill="#EEF2EE" />
+              <path d="M120 36 C120 36 112 30 112 25 C112 22 114.5 20 117 20 C118.8 20 120 21.5 120 21.5 C120 21.5 121.2 20 123 20 C125.5 20 128 22 128 25 C128 30 120 36 120 36 Z" fill="#C98A82" />
+              <!-- 左側人物（女生） -->
+              <circle cx="88" cy="70" r="22" stroke="#3D3B38" stroke-width="2" fill="#FFFFFF" />
+              <path d="M66 74 C64 56 76 46 88 46 C100 46 112 56 110 74 C107 62 98 56 88 56 C78 56 69 62 66 74 Z" fill="#6E6A63" opacity="0.25" stroke="#3D3B38" stroke-width="1.6" />
+              <path d="M78 72 C80 69 83 69 85 72" stroke="#3D3B38" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M91 72 C93 69 96 69 98 72" stroke="#3D3B38" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M84 80 Q88 84 92 80" stroke="#3D3B38" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M64 136 C64 108 75 96 88 96 C101 96 112 108 112 136" stroke="#3D3B38" stroke-width="2" fill="#EEF2EE" />
+              <!-- 右側人物（男生） -->
+              <circle cx="152" cy="64" r="24" stroke="#3D3B38" stroke-width="2" fill="#FFFFFF" />
+              <path d="M128 60 C130 42 142 36 154 36 C166 36 176 44 176 62 C170 50 162 46 152 46 C142 46 134 50 128 60 Z" fill="#3D3B38" opacity="0.2" stroke="#3D3B38" stroke-width="1.6" />
+              <circle cx="143" cy="64" r="2" fill="#3D3B38" />
+              <circle cx="161" cy="64" r="2" fill="#3D3B38" />
+              <path d="M148 74 Q152 78 156 74" stroke="#3D3B38" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M124 136 C124 104 136 92 152 92 C168 92 180 104 180 136" stroke="#3D3B38" stroke-width="2" fill="#E6DFD3" />
+              <!-- 牽手 -->
+              <path d="M112 128 Q120 122 128 128" stroke="#3D3B38" stroke-width="2" stroke-linecap="round" />
+              <!-- 裝飾小植物 -->
+              <path d="M36 136 Q34 116 44 108" stroke="#7C9082" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M204 136 Q206 114 196 106" stroke="#7C9082" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="24" y1="136" x2="216" y2="136" stroke="#E6DFD3" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <p class="fallback-caption">將 Q 版插畫放在同一資料夾（或填入圖片網址）後即會自動顯示</p>
+          </div>
+        </div>
+
+        <div class="intro-divider"></div>
+        <h1 class="intro-title">喜餅收件時間調查</h1>
+        <div class="intro-copy">
+          <p>親愛的朋友們，我們即將去登記、邁入人生的新階段囉！</p>
+          <p>我們一起挑選了「順道パン」的喜餅，想與您分享我們的喜悅，為了讓喜餅能順利送到您手上，想麻煩您花 1 分鐘填寫以下表單。</p>
+          <p>每一份祝福與心意，我們都會好好珍藏哦‎(⸝⸝◜▿◝⸝⸝)♡⃛ ̖́-</p>
+          <p>♥ 感謝您的填寫與祝福</p>
+        </div>
+      </aside>
+
+      <!-- 右欄：調查表單 -->
+      <section class="form-card">
+        <div id="form-wrapper">
+          <h2 class="form-section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--sage);">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            收件資訊填寫
+          </h2>
+
+          <form id="cookie-form" novalidate onsubmit="return handleFormSubmit(event);">
+            <!-- 欄位 1：您的姓名 -->
+            <div class="form-group">
+              <label for="friend-name" class="form-label">您的姓名<span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="friend-name"
+                name="name"
+                class="text-input"
+                placeholder="請輸入真實姓名"
+                required
+              />
+              <p class="gentle-note" style="margin-top: 6px;">請填寫本名，方便我們核對名單唷</p>
+              <div id="error-name" class="field-error">請填寫您的真實姓名喔</div>
+            </div>
+
+            <!-- 欄位 2：收喜餅的區域與時間 -->
+            <div class="form-group">
+              <label class="form-label">收喜餅的區域與時間<span class="required-mark">*</span></label>
+
+              <div class="region-tabs" role="tablist" aria-label="選擇所在區域">
+                <button type="button" class="region-tab active" data-region="台中以北" onclick="onRegionChange('台中以北')">
+                  <span class="region-tab-name">台中以北</span>
+                  <span class="region-tab-date">1/31（日）</span>
+                </button>
+                <button type="button" class="region-tab" data-region="台中" onclick="onRegionChange('台中')">
+                  <span class="region-tab-name">台中</span>
+                  <span class="region-tab-date">2/2（二）</span>
+                </button>
+                <button type="button" class="region-tab" data-region="台中以南" onclick="onRegionChange('台中以南')">
+                  <span class="region-tab-name">台中以南</span>
+                  <span class="region-tab-date">2/3（三）</span>
+                </button>
+              </div>
+
+              <div class="dates-panel">
+                <div class="dates-panel-header">
+                  <span class="dates-panel-title">方便收喜餅的時段（可複選）</span>
+                  <span id="region-range-hint" class="dates-panel-range">台中以北：1/31（日）</span>
+                </div>
+                <div id="dates-grid" class="dates-grid"></div>
+                <p class="gentle-note">
+                  ※ 以上時段僅供我們初步統計與安排路線參考，統計完後會再與您確認確切的見面時間唷！
+                </p>
+                <div id="error-dates" class="field-error">請至少選擇一個方便的收喜餅時間喔</div>
+
+                <!-- 勾選「想另外再約時間」時展開的選填備註欄 -->
+                <div id="custom-time-note" class="custom-time-note">
+                  <label for="custom-note-input" class="form-label" style="font-size: 0.88rem; margin-bottom: 6px;">方便的時間或簡單備註（選填）</label>
+                  <input
+                    type="text"
+                    id="custom-note-input"
+                    name="note"
+                    class="text-input"
+                    placeholder="例如：平日晚間比較方便、年後再約也可以"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- 欄位 3：見面地點（單一欄位，無電話欄位） -->
+            <div class="form-group">
+              <label for="friend-address" class="form-label">見面地點<span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="friend-address"
+                name="meetingPlace"
+                class="text-input"
+                placeholder="請填寫希望的見面地點（如咖啡廳、車站、住家附近等）"
+                required
+              />
+              <div id="error-address" class="field-error">請填寫希望的見面地點喔</div>
+            </div>
+
+            <!-- 欄位 4：給我們的祝福留言（選填） -->
+            <div class="form-group">
+              <label for="friend-blessing" class="form-label">想對我們說的祝福（選填）</label>
+              <textarea
+                id="friend-blessing"
+                name="message"
+                class="textarea-input"
+                placeholder="想對我們說的話，我們都會好好珍藏在心裡 ♥"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn" class="submit-btn">送出表單與祝福</button>
+          </form>
+        </div>
+
+        <!-- 送出後的感謝卡片 -->
+        <div id="thank-you-card">
+          <div class="thank-you-icon">♥</div>
+          <h3 class="thank-you-title">已經收到您的回覆囉！</h3>
+          <p class="thank-you-desc">
+            謝謝您的填寫與溫暖心意，我們會好好安排路線，<br />
+            屆時再私訊與您確認確切的送達／見面時間。
+          </p>
+          <button type="button" class="reset-btn" onclick="resetFormView();">再填寫一筆</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 祝福留言牆 ==================== -->
+    <section class="blessing-section" aria-label="親友祝福留言牆">
+      <div class="blessing-header">
+        <h2>親友祝福留言牆</h2>
+        <p>每一句溫暖的話，都是我們新旅程中最珍貴的禮物</p>
+      </div>
+      <div id="blessing-grid" class="blessing-grid"></div>
+    </section>
+
+    <footer class="site-footer">
+      With Love &amp; Gratitude
+    </footer>
+  </main>
+
+  <script>
+    // ==================== 可自行調整的設定變數 ====================
+    // 1. 親友專屬通關密碼
+    var ACCESS_PASSWORD = "2027";
+
+    // 2. Q 版情侶插畫檔名（放在同一資料夾）或完整圖床網址
+    var COUPLE_IMG_URL = "couple.jpeg";
+
+    // 3. Google Apps Script Web App 網址（串接 Google 試算表時貼上）
+    var GOOGLE_SHEET_URL = "";
+
+    // 三個區域對應的日期與時段選項
+    var REGION_OPTIONS = {
+      "台中以北": {
+        date: "1/31（日）",
+        hint: "台中以北：1/31（日）",
+        slots: ["早上", "中午", "下午", "都可以", "想另外再約時間"]
+      },
+      "台中": {
+        date: "2/2（二）",
+        hint: "台中：2/2（二）",
+        slots: ["早上", "中午", "下午", "都可以", "想另外再約時間"]
+      },
+      "台中以南": {
+        date: "2/3（三）",
+        hint: "台中以南：2/3（三）",
+        slots: ["早上", "中午", "下午", "都可以", "想另外再約時間"]
+      }
+    };
+
+    // 預設兩則範例祝福留言
+    var INITIAL_BLESSINGS = [
+      {
+        name: "雅婷",
+        message: "恭喜你們邁入人生新階段！一定要一直像現在一樣甜蜜幸福下去喔 ♥"
+      },
+      {
+        name: "宇軒",
+        message: "期待收到你們精挑細選的喜餅，祝你們新婚快樂、天天開心！"
+      }
+    ];
+
+    var currentRegion = "台中以北";
+
+    // ==================== 密碼鎖解鎖邏輯 ====================
+    function unlockPage(event) {
+      if (event) {
+        event.preventDefault();
+      }
+      var input = document.getElementById("gate-password-input");
+      var errorEl = document.getElementById("gate-error");
+      var value = (input.value || "").trim();
+
+      if (value === ACCESS_PASSWORD) {
+        errorEl.textContent = "";
+        document.getElementById("password-gate").classList.add("hidden");
+        document.getElementById("main-content").classList.add("visible");
+      } else {
+        errorEl.textContent = "密碼不太對喔，請再確認一次！";
+        input.focus();
+      }
+      return false;
+    }
+
+    // ==================== 圖片載入與備用插畫 ====================
+    function initCoupleImage() {
+      var img = document.getElementById("couple-img");
+      if (COUPLE_IMG_URL) {
+        img.src = COUPLE_IMG_URL;
+      } else {
+        showFallbackIllustration();
+      }
+    }
+
+    function showFallbackIllustration() {
+      var img = document.getElementById("couple-img");
+      var fallback = document.getElementById("fallback-illustration");
+      img.style.display = "none";
+      fallback.style.display = "block";
+    }
+
+    // ==================== 區域與時段互動邏輯 ====================
+    function onRegionChange(regionName) {
+      currentRegion = regionName;
+      var tabs = document.querySelectorAll(".region-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute("data-region") === regionName) {
+          tabs[i].classList.add("active");
+        } else {
+          tabs[i].classList.remove("active");
+        }
+      }
+      renderTimeSlots(regionName);
+      hideError("error-dates");
+    }
+
+    function renderTimeSlots(regionName) {
+      var config = REGION_OPTIONS[regionName] || REGION_OPTIONS["台中以北"];
+      var hintEl = document.getElementById("region-range-hint");
+      var gridEl = document.getElementById("dates-grid");
+      hintEl.textContent = config.hint;
+      gridEl.innerHTML = "";
+
+      for (var i = 0; i < config.slots.length; i++) {
+        var slot = config.slots[i];
+        var label = document.createElement("label");
+        label.className = "time-pill";
+
+        var checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "timeSlots";
+        checkbox.value = slot;
+        checkbox.onchange = (function (selectedSlot) {
+          return function (e) {
+            handleSlotToggle(selectedSlot, e.target.checked);
+          };
+        })(slot);
+
+        var textNode = document.createTextNode(slot);
+        label.appendChild(checkbox);
+        label.appendChild(textNode);
+        gridEl.appendChild(label);
+      }
+
+      document.getElementById("custom-time-note").classList.remove("visible");
+      document.getElementById("custom-note-input").value = "";
+    }
+
+    // 互斥勾選邏輯：「都可以」與「想另外再約時間」彼此互斥，且與早上/中午/下午互斥
+    function handleSlotToggle(selectedSlot, isChecked) {
+      var checkboxes = document.querySelectorAll('#dates-grid input[type="checkbox"]');
+      var isExclusive = (selectedSlot === "都可以" || selectedSlot === "想另外再約時間");
+
+      for (var i = 0; i < checkboxes.length; i++) {
+        var cb = checkboxes[i];
+        if (isChecked) {
+          if (isExclusive) {
+            if (cb.value !== selectedSlot) {
+              cb.checked = false;
+            }
+          } else {
+            if (cb.value === "都可以" || cb.value === "想另外再約時間") {
+              cb.checked = false;
+            }
+          }
+        }
+        if (cb.checked) {
+          cb.parentNode.classList.add("checked");
+        } else {
+          cb.parentNode.classList.remove("checked");
+        }
+      }
+
+      // 若勾選「想另外再約時間」，展開備註欄位
+      var customNoteBox = document.getElementById("custom-time-note");
+      var customChecked = false;
+      for (var j = 0; j < checkboxes.length; j++) {
+        if (checkboxes[j].value === "想另外再約時間" && checkboxes[j].checked) {
+          customChecked = true;
+          break;
+        }
+      }
+      if (customChecked) {
+        customNoteBox.classList.add("visible");
+      } else {
+        customNoteBox.classList.remove("visible");
+      }
+
+      hideError("error-dates");
+    }
+
+    function showError(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add("visible");
+    }
+
+    function hideError(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove("visible");
+    }
+
+    // ==================== 表單送出與 Google 試算表串接 ====================
+    function handleFormSubmit(event) {
+      if (event) event.preventDefault();
+
+      var nameInput = document.getElementById("friend-name");
+      var addressInput = document.getElementById("friend-address");
+      var blessingInput = document.getElementById("friend-blessing");
+      var noteInput = document.getElementById("custom-note-input");
+      var submitBtn = document.getElementById("submit-btn");
+
+      var name = (nameInput.value || "").trim();
+      var address = (addressInput.value || "").trim();
+      var blessing = (blessingInput.value || "").trim();
+      var note = (noteInput.value || "").trim();
+
+      var selectedSlots = [];
+      var checkboxes = document.querySelectorAll('#dates-grid input[type="checkbox"]:checked');
+      for (var i = 0; i < checkboxes.length; i++) {
+        selectedSlots.push(checkboxes[i].value);
+      }
+
+      // 驗證欄位
+      var isValid = true;
+      if (!name) {
+        showError("error-name");
+        isValid = false;
+      } else {
+        hideError("error-name");
+      }
+
+      if (selectedSlots.length === 0) {
+        showError("error-dates");
+        isValid = false;
+      } else {
+        hideError("error-dates");
+      }
+
+      if (!address) {
+        showError("error-address");
+        isValid = false;
+      } else {
+        hideError("error-address");
+      }
+
+      if (!isValid) return false;
+
+      var regionConfig = REGION_OPTIONS[currentRegion] || REGION_OPTIONS["台中以北"];
+      var payload = {
+        name: name,
+        region: currentRegion,
+        date: regionConfig.date,
+        timeSlots: selectedSlots.join("、"),
+        note: note,
+        meetingPlace: address,
+        message: blessing,
+        timestamp: new Date().toISOString()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "送出中...";
+
+      // 若已設定 Google Apps Script 網址，則送出至 Google 試算表
+      if (GOOGLE_SHEET_URL) {
+        try {
+          fetch(GOOGLE_SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function () {
+              finishSubmission(name, blessing);
+            })
+            .catch(function () {
+              finishSubmission(name, blessing);
+            });
+        } catch (err) {
+          finishSubmission(name, blessing);
+        }
+      } else {
+        // 預覽模式：直接完成並更新祝福牆
+        setTimeout(function () {
+          finishSubmission(name, blessing);
+        }, 400);
+      }
+
+      return false;
+    }
+
+    function finishSubmission(name, blessing) {
+      var submitBtn = document.getElementById("submit-btn");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "送出表單與祝福";
+
+      if (blessing) {
+        prependBlessingCard(name, blessing);
+      }
+
+      document.getElementById("form-wrapper").style.display = "none";
+      document.getElementById("thank-you-card").style.display = "block";
+    }
+
+    function resetFormView() {
+      document.getElementById("cookie-form").reset();
+      currentRegion = "台中以北";
+      onRegionChange(currentRegion);
+      hideError("error-name");
+      hideError("error-dates");
+      hideError("error-address");
+      document.getElementById("thank-you-card").style.display = "none";
+      document.getElementById("form-wrapper").style.display = "block";
+    }
+
+    // ==================== 祝福留言牆渲染 ====================
+    function renderInitialBlessings() {
+      var grid = document.getElementById("blessing-grid");
+      grid.innerHTML = "";
+      for (var i = 0; i < INITIAL_BLESSINGS.length; i++) {
+        grid.appendChild(createBlessingElement(INITIAL_BLESSINGS[i].name, INITIAL_BLESSINGS[i].message));
+      }
+    }
+
+    function prependBlessingCard(name, message) {
+      var grid = document.getElementById("blessing-grid");
+      var card = createBlessingElement(name, message);
+      grid.insertBefore(card, grid.firstChild);
+    }
+
+    function createBlessingElement(name, message) {
+      var card = document.createElement("article");
+      card.className = "blessing-card";
+
+      var quote = document.createElement("p");
+      quote.className = "blessing-quote";
+      quote.textContent = message;
+
+      var author = document.createElement("div");
+      author.className = "blessing-author";
+      author.textContent = "— " + name;
+
+      card.appendChild(quote);
+      card.appendChild(author);
+      return card;
+    }
+
+    // ==================== 初始化 ====================
+    window.onload = function () {
+      initCoupleImage();
+      renderTimeSlots(currentRegion);
+      renderInitialBlessings();
+    };
+  </script>
+</body>
+</html>
