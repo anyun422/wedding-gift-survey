@@ -860,7 +860,7 @@
     var ACCESS_PASSWORD = "2027";
 
     // 2. Q 版情侶插畫檔名（放在同一資料夾）或完整圖床網址
-    var couple.jpeg = "GEM_PHOTO_FEF1437D-7303-4E62-8A0B-DA0BEE210F33_L0_001_D1B49BC0-575F-4509-91FC-B0B5C6468C50_F81E1A9C-55CA-473B-8D8D-1B7EAE69B2D0.jpeg";
+    var 'couple.jpeg' = "GEM_PHOTO_FEF1437D-7303-4E62-8A0B-DA0BEE210F33_L0_001_D1B49BC0-575F-4509-91FC-B0B5C6468C50_F81E1A9C-55CA-473B-8D8D-1B7EAE69B2D0.jpeg";
 
     // 3. Google Apps Script Web App 網址（串接 Google 試算表時貼上）
     var GOOGLE_SHEET_URL = "";
@@ -921,8 +921,8 @@
     // ==================== 圖片載入與備用插畫 ====================
     function initCoupleImage() {
       var img = document.getElementById("couple-img");
-      if (couple.jpeg) {
-        img.src = couple.jpeg;
+      if ('couple.jpeg') {
+        img.src = 'couple.jpeg';
       } else {
         showFallbackIllustration();
       }
